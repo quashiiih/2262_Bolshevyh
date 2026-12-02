@@ -9,6 +9,22 @@
 конструктор. Найдите размер одного объекта этого класса с
 использованием* **sizeof**.
 
+<img width="596" height="247" alt="image" src="https://github.com/user-attachments/assets/98c9aec2-d9a7-4acd-9419-9a723fcbdb5b" />
+
+hpp
+```hpp
+class box {
+private
+    double Tenght;
+    double width;
+    double height;
+public
+    box (double l, double w, double h) :
+        leght(l), width(w), height(h)
+};
+```
+объект в памяти храниться как совокупность данных
+
 ### Задание 2 **(2)**
 
 *Добавьте в класс методы для вычисления объема коробки и
@@ -16,7 +32,32 @@
 работу методов. Проверьте, изменился ли размер одного объекта этого
 класса. Объясните результат*
 
-<img width="636" height="433" alt="image" src="https://github.com/user-attachments/assets/8523a369-d4e2-4c50-ae47-a279cb71bd97" />
+<img width="586" height="375" alt="image" src="https://github.com/user-attachments/assets/c6fd116b-6203-42ce-ba2e-e857d23ebb89" />
+
+hpp
+```hpp
+class box {
+private
+    double Tenght;
+    double width;
+    double height;
+public
+    box (double l, double w, double h) :
+        leght(l), width(w), height(h) {
+        }
+        double volume();
+        double surface();
+};
+double box::volume(){
+    return Tenght * width * height;
+}
+
+double box::surface(){
+    return 2 * (Tenght * width + Tenght * height + width * height);
+}
+```
+
+"::" показывает пространство имен, volume из класса box, размер не изменился поэтому методы хранятся отдельно от объекта/данных
 
 
 ### Задание 3 **(2)**
@@ -28,13 +69,18 @@
 
 *В отчет запишите отличия программы на С++ от аналогичной программы на Java.*
 
+<img width="627" height="379" alt="image" src="https://github.com/user-attachments/assets/580b7f6f-eb67-4ad4-ad39-574640bf66b0" />
 
+программа на с++ похожа на джаву по синтаксису 
 ### Задание 4 **(2)**
 
 *Добавьте в класс одно статическое поле и метод для вывода
 адресов всех четырех полей. Создайте три объекта этого класса в
 куче, в статической памяти и на стеке. Выведите адреса полей.
 Объясните результат.*
+
+<img width="573" height="612" alt="image" src="https://github.com/user-attachments/assets/21c23d42-3a61-4617-917d-004c1a959b3e" />
+
 
 ### Задание 5 **(2)**
 
