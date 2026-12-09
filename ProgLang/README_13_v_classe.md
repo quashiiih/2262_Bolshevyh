@@ -24,6 +24,51 @@
 
 *Выведите размер объекта в байтах.*
 
+<img width="619" height="400" alt="изображение" src="https://github.com/user-attachments/assets/28b633cd-9b9b-46d1-bded-671130f4e22d" />
+
+
+```
+#pragma once
+#include <iostream>
+
+class box {
+protected:
+    double length;
+    double width;
+    double height;
+    static int count;
+public:
+    box(double l, double w, double h) :
+        length(l), width(w), height(h) {
+    }
+    double volume();
+    double addr();
+    void print();
+};
+
+double box::volume() {
+    return length * width * height;
+}
+
+double box::surface() {
+    return 2 * (length * width + length * height + width * height);
+}
+
+void box::addr() {
+    std::cout << "&length " << &length << std::endl;
+    std::cout << "&width " << &width << std::endl;
+    std::cout << "&height " << &height << std::endl;
+}
+
+void box::print() {
+    std::cout << "length " << length << std::endl;
+    std::cout << "width " << width << std::endl;
+    std::cout << "height " << height << std::endl;
+}
+```
+
+класс предок указывается после ":", наследование открытое 
+
 ### Задание 2 **(2)**
 
 *Запишите класс* **extbox**, *наследующий класс* **box**. *Добавьте в новый класс еще одно поле*
@@ -34,6 +79,43 @@
 использовали методы класса предка.*
 
 *Проверьте работу методов.*
+
+<img width="654" height="375" alt="изображение" src="https://github.com/user-attachments/assets/2d57c743-46cb-4c97-b294-57bd4ca0f23d" />
+
+hpp
+```
+#pragma once
+#include <iostream>
+
+class extbox : public box {
+private:
+    double thickness
+public:
+    extbox(double l, double w, double h, double thick):
+        box(l, w, h), thickness(thick) {
+    }
+    double volume();
+    double addr();
+    void print();
+};
+
+double extbox::volume() {
+    return (length - 2 *thickness) * (width - 2 *thickness) * (height - 2 *thickness);
+}
+
+void extbox::addr() {
+    box::addr();
+    std::cout << "&thick = " << &thickness << std::endl;
+}
+
+void box::print() {
+    std::cout << "thick = " << thickness << std::endl;
+}
+```
+
+
+
+супер класс указывается после ":". Добавилось новое скрытое поле. В конструкторе используется конструктор базового класса. Переопределены 3 метода: addr и print вызываются методы базового класса. Можем вызвать методы базового класса. Вывод в том что у наследника методы базового класса все равно остались (можно их вызвать), тоесть наследник сохранил доступ к методам базового класса. Новое поле размещенно после существующих 
 
 ### Задание 3 **(2)**
 
@@ -55,6 +137,8 @@ box *y = new extbox(10, 6, 3, 1);
 
 *В отчет запишите выводы.*
 
+Метод вызывается по типу указателя это называется ранняя связанное 
+
 ### Задание 5 **(2)**
 
 *Измените класс* **box** *из предыдущего задания, сделав метод* **volume** *виртуальным.*
@@ -67,6 +151,11 @@ box *y = new extbox(10, 6, 3, 1);
 * *Проверьте изменился ли вызываемый метод* **volume**.
 
 *В отчет запишите выводы.*
+
+<img width="728" height="607" alt="изображение" src="https://github.com/user-attachments/assets/004aaa9d-777c-4a81-bb6b-12719bc3bd62" />
+
+
+метод вызывается другой. После добавление виртуальных методов в объект добавился указатель на таблицу виртуальных методов. выовзов метода работает так: при вызове он обращается к указателю из таблицы и адрес методов вызывается из таблицы. поздная связанность - метод вызывает содержимость объектов
 
 ### Задание 6 **(3)**
 
