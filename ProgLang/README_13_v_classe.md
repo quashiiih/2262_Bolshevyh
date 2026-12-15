@@ -24,8 +24,49 @@
 
 *Выведите размер объекта в байтах.*
 
+```
+#include <iostream>
+#include "box.hpp"
 
+int main() {
+    box a(10, 8, 5);
+    std::cout << "object size: " << sizeof(a) << std::endl;
+    return 0;
+}
+```
+```
+#pragma once
+#include <iostream>
+#include "box.h"
 
+class extbox : public box {
+private:
+    double thickness;
+
+public:
+    extbox(double l, double w, double h, double thick) :
+        box(l, w, h), thickness(thick) {
+    }
+
+    double volume();
+    void addr();
+    void print();
+};
+
+inline double extbox::volume() {
+    return (length - 2 * thickness) * (width - 2 * thickness) * (height - 2 * thickness);
+}
+
+inline void extbox::addr() {
+    box::addr();
+    std::cout << "&thick = " << &thickness << std::endl;
+}
+
+inline void extbox::print() {
+    box::print();
+    std::cout << "thick = " << thickness << std::endl;
+}
+```
 
 ```
 #pragma once
@@ -80,7 +121,70 @@ void box::print() {
 
 *Проверьте работу методов.*
 
+```
+#include <iostream>
+#include "extbox.hpp"
+#include <iostream>
+#include "box.hpp"
 
+int main() {
+    extbox a(10, 8, 5, 1);
+    a.print();
+    a.addr();
+    std::cout << "volume = " << a.volume() << std::endl;
+    std::cout << "box method " << std::endl;
+
+    a.box::print();
+    a.box::addr();
+    std::cout << "volume = " << a.box::volume() << std::endl;
+
+    return 0;
+}
+```
+
+```
+#pragma once
+#include <iostream>
+
+class box {
+protected:
+    double length;
+    double width;
+    double height;
+    static int count;
+public:
+    box(double l, double w, double h) :
+        length(l), width(w), height(h) {
+        count++;
+    }
+    double volume();
+    double surface();
+    void addr();
+    void print();
+};
+
+inline int box::count = 0;
+
+inline double box::volume() {
+    return length * width * height;
+}
+
+inline double box::surface() {
+    return 2 * (length * width + length * height + width * height);
+}
+
+inline void box::addr() {
+    std::cout << "&length " << &length << std::endl;
+    std::cout << "&width " << &width << std::endl;
+    std::cout << "&height " << &height << std::endl;
+}
+
+inline void box::print() {
+    std::cout << "length " << length << std::endl;
+    std::cout << "width " << width << std::endl;
+    std::cout << "height " << height << std::endl;
+}
+```
 
 hpp
 ```
@@ -113,8 +217,6 @@ void box::print() {
 }
 ```
 
-
-
 супер класс указывается после ":". Добавилось новое скрытое поле. В конструкторе используется конструктор базового класса. Переопределены 3 метода: addr и print вызываются методы базового класса. Можем вызвать методы базового класса. Вывод в том что у наследника методы базового класса все равно остались (можно их вызвать), тоесть наследник сохранил доступ к методам базового класса. Новое поле размещенно после существующих 
 
 ### Задание 3 **(2)**
@@ -124,6 +226,115 @@ void box::print() {
 *Найдите размер объектов. Нарисуйте расположение полей объектов в памяти.*
 
 *В отчет запишите выводы.*
+
+```
+#include <iostream>
+#include "box.hpp"
+#include "extbox.hpp"
+
+int main() {
+    box a(10, 8, 5);
+    extbox b(10, 8, 5, 2);
+    box *x = new box(10,8,5);
+    extbox *y = new extbox(10,8,5,2);
+    a.print();
+    a.addr();
+    std::cout << "&a = " << &a << std::endl;
+    a.addr();
+    std::cout << "&b = " << &b << std::endl;
+    a.addr();
+    std::cout << "&x = " << x << std::endl;
+    a->addr();
+    std::cout << "&y = " << y << std::endl;
+    a->addr();
+    std::cout << "a.volume = " << a.volume() << std::endl;
+    std::cout << "b.volume = " << a.volume() << std::endl;
+    std::cout << "x->volume = " << std::endl;
+    std::cout << "y->volume = " << std::endl;
+
+    delete x;
+    delete y;
+    return 0;
+}
+```
+
+```
+#pragma once
+#include <iostream>
+
+class box {
+protected:
+    double length;
+    double width;
+    double height;
+    static int count;
+public:
+    box(double l, double w, double h) :
+        length(l), width(w), height(h) {
+        count++;
+    }
+    double volume();
+    double surface();
+    void addr();
+    void print();
+};
+
+inline int box::count = 0;
+
+inline double box::volume() {
+    return length * width * height;
+}
+
+inline double box::surface() {
+    return 2 * (length * width + length * height + width * height);
+}
+
+inline void box::addr() {
+    std::cout << "&length " << &length << std::endl;
+    std::cout << "&width " << &width << std::endl;
+    std::cout << "&height " << &height << std::endl;
+}
+
+inline void box::print() {
+    std::cout << "length " << length << std::endl;
+    std::cout << "width " << width << std::endl;
+    std::cout << "height " << height << std::endl;
+}
+```
+
+```
+#pragma once
+#include <iostream>
+#include "box.h"
+
+class extbox : public box {
+private:
+    double thickness;
+
+public:
+    extbox(double l, double w, double h, double thick) :
+        box(l, w, h), thickness(thick) {
+    }
+
+    double volume();
+    void addr();
+    void print();
+};
+
+inline double extbox::volume() {
+    return (length - 2 * thickness) * (width - 2 * thickness) * (height - 2 * thickness);
+}
+
+inline void extbox::addr() {
+    box::addr();
+    std::cout << "&thick = " << &thickness << std::endl;
+}
+
+inline void extbox::print() {
+    box::print();
+    std::cout << "thick = " << thickness << std::endl;
+}
+```
 
 ### Задание 4 **(2)**
 
@@ -136,6 +347,105 @@ box *y = new extbox(10, 6, 3, 1);
 *Как компилятор определяет из какого класса следует вызвать метод?*
 
 *В отчет запишите выводы.*
+
+```
+#include <iostream>
+#include "box.hpp"
+#include "extbox.hpp"
+
+int main() {
+    box *x = new box(10,8,5);
+    box *y = new extbox(10,8,5,2);
+    std::cout << "&x = " << x << "size = " << sizeof(*x) << std::endl;
+    x->addr();
+    std::cout << "&y = " << y << "size = " << sizeof(*y) << std::endl;
+    y->addr();
+    std::cout << "x->volume = " << x->volume() << std::endl;
+    std::cout << "y->volume = " << x->volume() << std::endl;
+
+    delete x;
+    delete y;
+    return 0;
+}
+```
+
+```
+#pragma once
+#include <iostream>
+
+class box {
+protected:
+    double length;
+    double width;
+    double height;
+    static int count;
+public:
+    box(double l, double w, double h) :
+        length(l), width(w), height(h) {
+        count++;
+    }
+    double volume();
+    double surface();
+    void addr();
+    void print();
+};
+
+inline int box::count = 0;
+
+inline double box::volume() {
+    return length * width * height;
+}
+
+inline double box::surface() {
+    return 2 * (length * width + length * height + width * height);
+}
+
+inline void box::addr() {
+    std::cout << "&length " << &length << std::endl;
+    std::cout << "&width " << &width << std::endl;
+    std::cout << "&height " << &height << std::endl;
+}
+
+inline void box::print() {
+    std::cout << "length " << length << std::endl;
+    std::cout << "width " << width << std::endl;
+    std::cout << "height " << height << std::endl;
+}
+```
+
+```
+#pragma once
+#include <iostream>
+#include "box.h"
+
+class extbox : public box {
+private:
+    double thickness;
+
+public:
+    extbox(double l, double w, double h, double thick) :
+        box(l, w, h), thickness(thick) {
+    }
+
+    double volume();
+    void addr();
+    void print();
+};
+
+inline double extbox::volume() {
+    return (length - 2 * thickness) * (width - 2 * thickness) * (height - 2 * thickness);
+}
+
+inline void extbox::addr() {
+    box::addr();
+    std::cout << "&thick = " << &thickness << std::endl;
+}
+
+inline void extbox::print() {
+    box::print();
+    std::cout << "thick = " << thickness << std::endl;
+}
+```
 
 Метод вызывается по типу указателя это называется ранняя связанное 
 
@@ -152,8 +462,95 @@ box *y = new extbox(10, 6, 3, 1);
 
 *В отчет запишите выводы.*
 
+```
+#include <iostream>
+#include "box.hpp"
+#include "extbox.hpp"
 
+int main() {
+    box *x = new box(10,8,5);
+    box *y = new extbox(10,8,5,2);
+    std::cout << "&x = " << x << "size = " << sizeof(*x) << std::endl;
+    x->addr();
+    std::cout << "&y = " << y << "size = " << sizeof(*y) << std::endl;
+    y->addr();
+    std::cout << "x->volume = " << x->volume() << std::endl;
+    std::cout << "y->volume = " << x->volume() << std::endl;
 
+    delete x;
+    delete y;
+    return 0;
+}
+```
+
+```
+#pragma once
+#include <iostream>
+
+class box {
+protected:
+    float length;
+    float width;
+    float height;
+
+public:
+    box(float l, float w, float h);
+    virtual float volume();
+    void addr();
+    void print();
+};
+
+box::box(float l, float w, float h) : length(l), width(w), height(h) {}
+
+float box::volume() {
+    return length * width * height;
+}
+
+void box::addr() {
+    std::cout << "&Object box addr: " << this << "\n";
+    std::cout << "- lenght  = " << &lenght << "\n";
+    std::cout << "- widht = " << &widht << "\n";
+    std::cout << "- height = " << &height << "\n";
+}
+
+inline void box::print() {
+    std::cout << "Size: " << length << " x " << widht << " x " height << std::endl;
+}
+```
+
+```
+#pragma once
+#include <iostream>
+#include "box.h"
+
+class extbox : public box {
+private:
+    double thickness;
+
+public:
+    extbox(double l, double w, double h, double thick) :
+        box(l, w, h), thickness(thick) {
+    }
+
+    double volume();
+    void addr();
+    void print();
+};
+
+inline double extbox::volume() {
+    return (length - 2 * thickness) * (width - 2 * thickness) * (height - 2 * thickness);
+}
+
+inline void extbox::addr() {
+    box::addr();
+    std::cout << "&thick = " << &thickness << std::endl;
+}
+
+inline void extbox::print() {
+    box::print();
+    std::cout << "thick = " << thickness << std::endl;
+}
+```
 
 метод вызывается другой. После добавление виртуальных методов в объект добавился указатель на таблицу виртуальных методов. выовзов метода работает так: при вызове он обращается к указателю из таблицы и адрес методов вызывается из таблицы. поздная связанность - метод вызывает содержимость объектов
 
