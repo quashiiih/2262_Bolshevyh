@@ -1,0 +1,30 @@
+#pragma once
+#include <iostream>
+
+class box {
+protected:
+    double length;
+    double width;
+    double height;
+public:
+    box(double l, double w, double h) :
+        length(l), width(w), height(h) {}
+    double volume();
+    void addr();
+    void print();
+};
+
+inline double box::volume() {
+    return length * width * height;
+}
+
+inline void box::addr() {
+    std::cout << "object " << this << std::endl;
+    std::cout << "&length " << &length << std::endl;
+    std::cout << "&width " << &width << std::endl;
+    std::cout << "&height " << &height << std::endl;
+}
+
+inline void box::print() {
+    std::cout << "Size: " << length << " x " << width << " x " << height << std::endl;
+}
