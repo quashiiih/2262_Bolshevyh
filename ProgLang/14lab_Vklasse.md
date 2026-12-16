@@ -14,6 +14,79 @@
 * *Сколько функций abs будет в исполняемом коде? Обоснуйте ответ.*
 * *Какие требования к типам предъявляет каждая из написанных вами функций?*
 
+```cpp
+#include <iostream>
+#include <string>
+#include <complex>
+
+template <typename T>
+T _min(const T x, const T y) {
+    if (x < y) {
+        return x;
+    }
+    else {
+        return y;
+    }
+}
+
+
+template <typename T>
+T _abs(const T x){
+    if(x < T(0)){
+        return -x;
+    }
+    else {
+        return x;
+    }
+}
+
+template <typename T>
+int _sign(const T x) {
+    if (x < T()) {
+        return -1;
+    } else if (T() < x) {
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+
+
+int main() {
+    int x = -3;
+    double y = -2.8;
+    std::complex<double> z = {-3.0, 0.5};
+    std::string s = "Hello world";
+    std::cout << _abs(x) << std::endl;
+    std::cout << _abs(y) << std::endl;
+    //std::cout << _abs(z) << std::endl;
+    //Ошибка, комплексные числа не сравниваются через оператор
+    //std::cout << _abs(s) << std::endl;
+    //Ошибка для строк не определен унарный минус.
+    std::cout << _min(x, 10) << std::endl;
+    std::cout << _min(s, std::string("goodbye world")) << std::endl;
+    //_min double (2,3.5)
+    //Ошибка. Типы должны совпадать
+    std::cout << _sign(s) << std::endl;
+    std::cout << _sign(std::string("")) << std::endl;
+
+    return 0;
+}
+```
+
+скнрин
+<img width="778" height="660" alt="image" src="https://github.com/user-attachments/assets/fb9cd3d9-1ff4-45a0-bb1a-1617e558db20" />
+функция мин
+<img width="703" height="694" alt="image" src="https://github.com/user-attachments/assets/27e186a2-0530-470e-a3f6-5b64f2468202" />
+функция сигн
+<img width="721" height="658" alt="image" src="https://github.com/user-attachments/assets/03f01c44-a683-482f-ae3e-8cd258637871" />
+
+
+
+
+1 требование это сравнение со значением по умолчанию должно быть реализовано и оператор минус, абс со строкой неопределенный оператор "-")
+Сколько разных функций и сколько разных требований: В исполняемом коде будет столько типов сколько функций. абс требует меньшего и минуса, и синг требует меньшего
 
 ### Задание 2 **(2)**
 
@@ -24,6 +97,9 @@
 
 *Проверьте работу функции на нескольких примерах с различными типами и предикатами.*
 
+<img width="1166" height="671" alt="image" src="https://github.com/user-attachments/assets/66efa107-a361-429c-a53d-cd54e469dc1f" />
+
+filter принимает вектор любого типа и вызываемый предикат, функция проходит по всем элементам вектора, проверяет для каждого заданное условие и добавляет подходящие элементы в новый вектор. Отборе положительных чисел с помощью лямбды, поиске нечётных чисел с помощью odd и фильтрации строк по их длине.
 
 ### Задание 3 **(2)**
 
@@ -39,6 +115,11 @@ int main () {
     return 0;
 }
 ```
+
+<img width="822" height="662" alt="image" src="https://github.com/user-attachments/assets/e9f7bb12-5908-44c9-a7f1-140362c944ab" />
+
+
+в этой версии транслятор не достаточно умный. range находит разницу между макс и мин элементами любого переданного контейнера с помощью итераторов.
 
 
 ### Задание 4 **(2)**
