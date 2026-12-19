@@ -1,4 +1,4 @@
-### ������ 1. Kisa and Osya was here
+### Задача 1. Мост глупости
 ```py
 n = int(input())
 h = list(map(int, input().split()))
@@ -11,7 +11,7 @@ else:
     print('No crash')
 ```
 
-### ������ 2. ��� ���� ���
+### Задача 2. Желание
 ```py
 n = int(input())
 
@@ -30,7 +30,7 @@ else:
     print(-1)
 ```
 
-### ������ 3. ������ �� ������
+### Задача 3. Число максимумов
 ```py
 n = int(input())
 k = list(map(int, input().split()))
@@ -48,7 +48,7 @@ for i in k:
 print(*w)
 ```
 
-### ������ 4. ������ � �����
+### Задача 4. Бюрократия
 ```py
 n = int(input())
 k = list(map(int, input().split()))
@@ -63,7 +63,7 @@ for i in range(len(a) - 2, -1, -1):
 print(*a)
 ```
 
-### ������ 5. ����� �� ���������
+### Задача 5. Пешки
 ```py
 
 ```
