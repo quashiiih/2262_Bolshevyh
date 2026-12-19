@@ -1,4 +1,4 @@
-### ������ 1. Kisa and Osya was here
+### Задача 1. Усреднение последовательности
 ```py
 n, m = map(int, input().split())
 a = list(map(float, input().split()))
@@ -14,7 +14,7 @@ for i in range(m):
 print(*a)
 ```
 
-### ������ 2. ��� ���� ���
+### Задача 2. Сортировка по абсолютному значению
 ```py
 n = int(input())
 a = list(map(int, input().split()))
@@ -22,7 +22,7 @@ a.sort(key=lambda q: (abs(q), q))
 print(*a)
 ```
 
-### ������ 3. ������ �� ������
+### Задача 3. Гербафрика
 ```py
 w = input()
 n = int(input())
@@ -40,7 +40,7 @@ for j in range(1, len(w)):
         break
 ```
 
-### ������ 4. ������ � �����
+### Задача 4. Транспонирование матрицы
 ```py
 n, m = map(int, input().split())
 matr = []
@@ -56,7 +56,7 @@ for j in range(m):
     print(*r2)
 ```
 
-### ������ 5. ����� �� ���������
+### Задача 5. ����� �� ���������
 ```py
 
 ```
